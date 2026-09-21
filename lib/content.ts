@@ -280,11 +280,50 @@ export const categories = (
 });
 
 /**
+ * The founder section on /about. `bio` is Miriam's own biography, set
+ * verbatim as she supplied it (21 Sep 2026) — do not edit or reword it.
+ *
+ * The four photos she sent included ABC's official Shark Tank cast image;
+ * it is deliberately left out (the network's copyright, and beside her bio it
+ * would imply she appeared on the show — she auditioned). It is parked in
+ * private-assets/, not in the repo.
+ */
+export const founder = {
+  eyebrow: "Meet the founder",
+  name: "Miriam D. Rivera",
+  bio: [
+    "Miriam D. Rivera is a social worker, mental health advocate, entrepreneur, and mental health speaker dedicated to inspiring others and creating positive change.",
+    "She currently works in Child Welfare, where she supports Foster Youth helping them find supportive connections. Miriam is continuing her education in a Master of Social Work (MSW) program and has successfully completed 24 graduate credits toward her degree.",
+    "Her passion for mental health advocacy and entrepreneurship led her to establish Stay Inspired Knowledge Is Power, LLC, a purpose-driven brand that uses inspirational merchandise, education, and mental health awareness to encourage others to break the stigma surrounding mental health.",
+    "In 2023, Miriam auditioned for ABC’s Shark Tank, an experience that strengthened her entrepreneurial journey and determination to grow a business rooted in purpose and impact. Through her professional work, education, advocacy, and entrepreneurship, Miriam remains committed to empowering others, promoting mental wellness, and reminding people that knowledge, inspiration, and perseverance can create meaningful change.",
+  ],
+  photos: {
+    castingCall: {
+      src: "/photos/miriam/miriam-shark-tank-casting-call.jpg",
+      alt: "Miriam D. Rivera beside the Shark Tank casting call sign",
+      label: "Shark Tank casting call, 2023",
+    },
+    event: {
+      src: "/photos/miriam/miriam-break-the-stigma-event.jpg",
+      alt: "Miriam at an outdoor community event, holding a Break the Stigma shirt and tumbler",
+      label: "Break the stigma",
+    },
+    /* Cropped from a WRTV broadcast still to remove burned-in captions, the
+       ticker and the ad; the uncropped original is in private-assets/. */
+    press: {
+      src: "/photos/miriam/miriam-wrtv-interview.jpg",
+      alt: "Miriam pitching her merchandise at a table, filmed by WRTV",
+      label: "On WRTV Indianapolis",
+    },
+  },
+};
+
+/**
  * The memorial section on /about.
  *
- * `copy` is PLACEHOLDER TEXT. Miriam is writing this herself — replace both
- * paragraphs before launch and delete this note. Nothing here invents
- * anything about William beyond what the photographs show.
+ * `copy` is Miriam's own words, supplied 10 Sep 2026 and set verbatim,
+ * green heart included — do not edit or reword it. Nothing here invents
+ * anything about William beyond what she wrote and what the photographs show.
  */
 export const william = {
   name: "William Rivera",

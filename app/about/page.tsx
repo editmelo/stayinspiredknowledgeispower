@@ -5,7 +5,14 @@ import Reveal from "@/components/Reveal";
 import Waveform from "@/components/Waveform";
 import PartnerBand from "@/components/PartnerBand";
 import { PageHero } from "@/components/ui";
-import { buckets, mission, org, scholarship, william } from "@/lib/content";
+import {
+  buckets,
+  founder,
+  mission,
+  org,
+  scholarship,
+  william,
+} from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Miriam D. Rivera",
@@ -76,6 +83,58 @@ export default function AboutPage() {
                 <footer className="eyebrow mt-4">{org.founder}</footer>
               </blockquote>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------ founder ------ */}
+      {/* Bio is Miriam's own text, verbatim — see founder in lib/content.ts. */}
+      <section className="border-t border-bone/10">
+        <div className="shell band">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="prose-body lg:col-span-6">
+              <p className="eyebrow">{founder.eyebrow}</p>
+              <h2 className="display d2 mt-4">{founder.name}</h2>
+              <div className="mt-7 space-y-4">
+                {founder.bio.map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+              </div>
+            </div>
+
+            <Reveal className="lg:col-span-6" delay={80}>
+              <div className="grid aspect-square grid-cols-2 grid-rows-2 gap-3">
+                {[
+                  {
+                    ph: founder.photos.castingCall,
+                    cell: "row-span-2",
+                    pos: "object-[35%_center]",
+                  },
+                  { ph: founder.photos.event, cell: "", pos: "object-center" },
+                  {
+                    ph: founder.photos.press,
+                    cell: "",
+                    pos: "object-[30%_center]",
+                  },
+                ].map(({ ph, cell, pos }) => (
+                  <figure
+                    key={ph.src}
+                    className={`relative overflow-hidden bg-slate ${cell}`}
+                  >
+                    <Image
+                      src={ph.src}
+                      alt={ph.alt}
+                      fill
+                      sizes="(min-width: 1024px) 24vw, 50vw"
+                      className={`object-cover ${pos}`}
+                    />
+                    <figcaption className="absolute bottom-3 left-3 bg-ink/85 px-2.5 py-1 text-[0.65rem] font-semibold tracking-[0.16em] text-bone uppercase backdrop-blur-sm">
+                      {ph.label}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

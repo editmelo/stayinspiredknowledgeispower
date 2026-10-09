@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Instrument_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CartProvider from "@/components/CartProvider";
@@ -71,6 +72,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <CartDrawer />
         </CartProvider>
+
+        {/* Vercel Web Analytics. Cookieless and no cross-site tracking, which
+            matters on a mental health site — nobody reading these pages gets
+            followed around the web for it, and no cookie banner is needed.
+            Only reports from Vercel deployments; locally it is a no-op. */}
+        <Analytics />
       </body>
     </html>
   );

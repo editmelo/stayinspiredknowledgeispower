@@ -283,7 +283,7 @@ export const products: Product[] = [
     image: "/products/heart-fence-birdhouse.jpg",
     /* The paint line is a statement, not an option: Miriam picks the colour,
        the shopper does not (Lauren, 1 Dec 2026). */
-    note: "Heart-shaped door, picket fence, rope hanger. Comes with a small bag of bird feed. We may paint yours any color we choose.",
+    note: "Heart-shaped door, picket fence, rope hanger. Comes with a small bag of bird feed. Each one is painted in a color we choose.",
   },
 ];
 

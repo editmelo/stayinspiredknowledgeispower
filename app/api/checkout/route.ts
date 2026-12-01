@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isPaintable, isSized, lineOption, products } from "@/lib/content";
+import { isSized, lineOption, products } from "@/lib/content";
 import { SquareError, createCheckoutLink, getSquareConfig } from "@/lib/square";
 
 /**
@@ -45,16 +45,13 @@ export async function POST(request: Request) {
 
     /* A shirt with no size is an order Miriam cannot fulfil, so it is rejected
        here rather than reaching Square. Unsized goods must not carry one. */
-    /* The birdhouse's paint colour travels in the same slot. */
     const size = lineOption(product, item.size);
     if (size === null) {
       return NextResponse.json(
         {
           error: isSized(product)
             ? `Choose a size for ${product.name}.`
-            : isPaintable(product)
-              ? `Choose a paint colour for ${product.name}.`
-              : `${product.name} does not come in sizes.`,
+            : `${product.name} does not come in sizes.`,
         },
         { status: 400 },
       );

@@ -155,27 +155,8 @@ export function isSized(product: Product): boolean {
   return product.category === "Shirts";
 }
 
-/* Paint colour for the birdhouse. Miriam paints it in whatever colour the
-   shopper types, so the choice rides to Square exactly the way a shirt size
-   does — as the line's variation — and lands on her order ticket. Left blank,
-   it ships as bare wood. */
-export const PAINT_MAX = 40;
-export const UNPAINTED = "Unpainted (natural wood)";
-const PAINT_PREFIX = "Paint: ";
-
-export function isPaintable(product: Product): boolean {
-  return product.slug === "heart-fence-wood-birdhouse";
-}
-
-/** What the shopper typed, turned into the line's variation label. */
-export function paintLabel(raw: string): string {
-  const clean = raw.replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim();
-  return clean ? PAINT_PREFIX + clean.slice(0, PAINT_MAX) : UNPAINTED;
-}
-
 /**
- * Checks a cart line's option — a shirt size, or a birdhouse paint colour —
- * against its product. Returns the option to keep, `undefined` for products
+ * Checks a cart line's option (a shirt size) against its product. Returns the option to keep, `undefined` for products
  * that take none, or `null` when the line cannot be fulfilled as sent.
  * The cart and the checkout route both call this, so they cannot disagree.
  */
@@ -185,13 +166,6 @@ export function lineOption(
 ): string | undefined | null {
   if (isSized(product)) {
     return typeof raw === "string" && allSizes.includes(raw) ? raw : null;
-  }
-  if (isPaintable(product)) {
-    if (typeof raw !== "string") return null;
-    return raw === UNPAINTED ||
-      (raw.startsWith(PAINT_PREFIX) && paintLabel(raw.slice(PAINT_PREFIX.length)) === raw)
-      ? raw
-      : null;
   }
   return raw === undefined || raw === null || raw === "" ? undefined : null;
 }
@@ -307,7 +281,9 @@ export const products: Product[] = [
     price: 20,
     category: "Home & Garden",
     image: "/products/heart-fence-birdhouse.jpg",
-    note: "Heart-shaped door, picket fence, rope hanger. Comes with a small bag of bird feed.",
+    /* The paint line is a statement, not an option: Miriam picks the colour,
+       the shopper does not (Lauren, 1 Dec 2026). */
+    note: "Heart-shaped door, picket fence, rope hanger. Comes with a small bag of bird feed. We may paint yours any color we choose.",
   },
 ];
 

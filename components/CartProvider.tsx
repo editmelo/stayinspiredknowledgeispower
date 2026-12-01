@@ -48,7 +48,6 @@ function sanitise(raw: unknown): CartLine[] {
     const product = products.find((p) => p.slug === slug);
     if (!product) continue;
 
-    /* `size` carries the line's option: a shirt size or a paint colour. */
     const size = lineOption(product, (entry as CartLine)?.size);
     if (size === null) continue;
 

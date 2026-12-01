@@ -2,14 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "./CartProvider";
-import {
-  PAINT_MAX,
-  isPaintable,
-  isSized,
-  paintLabel,
-  sizeGroups,
-  type Product,
-} from "@/lib/content";
+import { isSized, sizeGroups, type Product } from "@/lib/content";
 
 /**
  * Adds one of a product to the cart, with a brief inline confirmation.
@@ -21,12 +14,10 @@ import {
 export default function AddToCartButton({ product }: { product: Product }) {
   const { add, setOpen } = useCart();
   const [size, setSize] = useState("");
-  const [paint, setPaint] = useState("");
   const [added, setAdded] = useState(false);
   const [missing, setMissing] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sized = isSized(product);
-  const paintable = isPaintable(product);
 
   useEffect(() => {
     return () => {
@@ -39,10 +30,7 @@ export default function AddToCartButton({ product }: { product: Product }) {
       setMissing(true);
       return;
     }
-    add(
-      product.slug,
-      sized ? size : paintable ? paintLabel(paint) : undefined,
-    );
+    add(product.slug, sized ? size : undefined);
     setMissing(false);
     setAdded(true);
     if (timer.current) clearTimeout(timer.current);
@@ -81,27 +69,6 @@ export default function AddToCartButton({ product }: { product: Product }) {
           >
             ▾
           </span>
-        </div>
-      )}
-
-      {paintable && (
-        <div className="mb-2.5">
-          <label
-            htmlFor={`paint-${product.slug}`}
-            className="mb-1.5 block text-xs font-semibold"
-          >
-            We&rsquo;ll paint it any color you choose
-          </label>
-          <input
-            id={`paint-${product.slug}`}
-            type="text"
-            value={paint}
-            onChange={(e) => setPaint(e.target.value)}
-            maxLength={PAINT_MAX}
-            placeholder="e.g. sky blue — blank for natural wood"
-            autoComplete="off"
-            className="select-field placeholder:font-normal placeholder:opacity-60"
-          />
         </div>
       )}
 

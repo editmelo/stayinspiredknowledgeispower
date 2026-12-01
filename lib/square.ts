@@ -18,7 +18,7 @@ export type CheckoutLine = {
   /** Price in whole dollars, as stored in lib/content.ts. */
   price: number;
   quantity: number;
-  /** Shirt size, or the birdhouse's paint colour. Rides to Square as the line's variation so it lands on the
+  /** Shirt size. Rides to Square as the line's variation so it lands on the
       order and the receipt — without it an order cannot be fulfilled. */
   size?: string;
 };

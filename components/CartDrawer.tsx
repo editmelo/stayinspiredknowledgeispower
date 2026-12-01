@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { lineKey, useCart } from "./CartProvider";
+import { delivery } from "@/lib/content";
 
 /**
  * The cart panel. Sends slugs and quantities to /api/checkout, which prices the
@@ -229,8 +230,8 @@ export default function CartDrawer() {
               <p className="eyebrow">Subtotal</p>
               <p className="display text-xl tracking-tight">${subtotal}</p>
             </div>
-            <p className="muted mt-1.5 text-xs">
-              Shipping and tax are calculated by Square at checkout.
+            <p className="mt-1.5 text-xs font-semibold">
+              {delivery}: no delivery charge at checkout.
             </p>
 
             {state === "error" && (

@@ -95,6 +95,11 @@ export type Product = {
   featured?: boolean;
 };
 
+/* Delivery is free locally — Miriam's choice, confirmed by Lauren on 1 Dec
+   2026. Square adds no shipping line at checkout, so this must stay true of
+   the Square setup as well as the copy. */
+export const delivery = "Free local delivery";
+
 /* This year's collection. Deliberately not stamped with a year number — a
    hardcoded 2026 would quietly go stale every January. */
 const collectionName = "Healing Through Music";

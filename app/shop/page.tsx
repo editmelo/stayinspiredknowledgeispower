@@ -3,7 +3,7 @@ import Link from "next/link";
 import ShopBrowser from "@/components/ShopBrowser";
 import WornStrip from "@/components/WornStrip";
 import { PageHero, SectionHead } from "@/components/ui";
-import { scholarship } from "@/lib/content";
+import { delivery, scholarship } from "@/lib/content";
 import { getSquareConfig } from "@/lib/square";
 
 export const metadata: Metadata = {
@@ -37,6 +37,7 @@ export default function ShopPage() {
             See what it funds
           </Link>
         </div>
+        <p className="eyebrow mt-5">{delivery}</p>
       </PageHero>
 
       <ShopBrowser squareReady={squareReady} />

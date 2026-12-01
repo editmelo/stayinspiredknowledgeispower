@@ -89,7 +89,7 @@ export type Product = {
   slug: string;
   name: string;
   price: number;
-  category: "Shirts" | "Aprons" | "Drinkware" | "Bracelets";
+  category: "Shirts" | "Aprons" | "Drinkware" | "Bracelets" | "Home & Garden";
   image: string;
   note: string;
   featured?: boolean;
@@ -153,6 +153,47 @@ export const allSizes: string[] = sizeGroups.flatMap((g) =>
 /** Only shirts are sized; aprons, drinkware and bracelets are one-size. */
 export function isSized(product: Product): boolean {
   return product.category === "Shirts";
+}
+
+/* Paint colour for the birdhouse. Miriam paints it in whatever colour the
+   shopper types, so the choice rides to Square exactly the way a shirt size
+   does — as the line's variation — and lands on her order ticket. Left blank,
+   it ships as bare wood. */
+export const PAINT_MAX = 40;
+export const UNPAINTED = "Unpainted (natural wood)";
+const PAINT_PREFIX = "Paint: ";
+
+export function isPaintable(product: Product): boolean {
+  return product.slug === "heart-fence-wood-birdhouse";
+}
+
+/** What the shopper typed, turned into the line's variation label. */
+export function paintLabel(raw: string): string {
+  const clean = raw.replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim();
+  return clean ? PAINT_PREFIX + clean.slice(0, PAINT_MAX) : UNPAINTED;
+}
+
+/**
+ * Checks a cart line's option — a shirt size, or a birdhouse paint colour —
+ * against its product. Returns the option to keep, `undefined` for products
+ * that take none, or `null` when the line cannot be fulfilled as sent.
+ * The cart and the checkout route both call this, so they cannot disagree.
+ */
+export function lineOption(
+  product: Product,
+  raw: unknown,
+): string | undefined | null {
+  if (isSized(product)) {
+    return typeof raw === "string" && allSizes.includes(raw) ? raw : null;
+  }
+  if (isPaintable(product)) {
+    if (typeof raw !== "string") return null;
+    return raw === UNPAINTED ||
+      (raw.startsWith(PAINT_PREFIX) && paintLabel(raw.slice(PAINT_PREFIX.length)) === raw)
+      ? raw
+      : null;
+  }
+  return raw === undefined || raw === null || raw === "" ? undefined : null;
 }
 
 export const products: Product[] = [
@@ -260,6 +301,14 @@ export const products: Product[] = [
     note: "Goes to work, to class, and to the conversation.",
     featured: true,
   },
+  {
+    slug: "heart-fence-wood-birdhouse",
+    name: "Heart & Fence Wood Birdhouse",
+    price: 20,
+    category: "Home & Garden",
+    image: "/products/heart-fence-birdhouse.jpg",
+    note: "Heart-shaped door, picket fence, rope hanger. Comes with a small bag of bird feed.",
+  },
 ];
 
 /** Counted off `products` so the shop index cannot drift from the range. */
@@ -269,6 +318,7 @@ export const categories = (
     { name: "Aprons", image: "/products/mental-health-apron.jpg" },
     { name: "Drinkware", image: "/products/rock-out-tumbler.jpg" },
     { name: "Bracelets", image: "/products/mental-health-bracelet.jpg" },
+    { name: "Home & Garden", image: "/products/heart-fence-birdhouse.jpg" },
   ] as const
 ).map((c) => {
   const inCategory = products.filter((p) => p.category === c.name);

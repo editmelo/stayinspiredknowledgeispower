@@ -13,7 +13,7 @@ type Filter = Product["category"] | "All";
  *
  * Everything used to be stacked — four headed sections, one after another, so
  * reaching the bracelets meant scrolling past eleven other products. Now the
- * categories filter a single grid in place. All twelve render on the server, so
+ * categories filter a single grid in place. Every product renders on the server, so
  * the page still works without JavaScript and search engines see the lot.
  */
 export default function ShopBrowser({ squareReady }: { squareReady: boolean }) {
@@ -32,7 +32,7 @@ export default function ShopBrowser({ squareReady }: { squareReady: boolean }) {
       {/* Category index */}
       <section className="on-coal">
         <div className="shell band-tight">
-          <div className="grid gap-px bg-bone/12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-px bg-bone/12 sm:grid-cols-2 lg:grid-cols-5">
             {categories.map((c) => {
               const active = filter === c.name;
               return (

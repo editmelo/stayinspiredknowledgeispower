@@ -8,7 +8,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { allSizes, isSized, products, type Product } from "@/lib/content";
+import { lineOption, products, type Product } from "@/lib/content";
 
 /**
  * The shopping cart.
@@ -48,14 +48,9 @@ function sanitise(raw: unknown): CartLine[] {
     const product = products.find((p) => p.slug === slug);
     if (!product) continue;
 
-    const rawSize = (entry as CartLine)?.size;
-    let size: string | undefined;
-    if (isSized(product)) {
-      if (typeof rawSize !== "string" || !allSizes.includes(rawSize)) continue;
-      size = rawSize;
-    } else if (rawSize !== undefined && rawSize !== null && rawSize !== "") {
-      continue;
-    }
+    /* `size` carries the line's option: a shirt size or a paint colour. */
+    const size = lineOption(product, (entry as CartLine)?.size);
+    if (size === null) continue;
 
     const key = lineKey(slug, size);
     if (seen.has(key)) continue;
@@ -170,8 +165,7 @@ export default function CartProvider({
     if (!product) return;
     /* Guard here as well as on the server: a sized product must not reach the
        cart without one, or the shopper only discovers it at checkout. */
-    if (isSized(product) && (!size || !allSizes.includes(size))) return;
-    if (!isSized(product) && size) return;
+    if (lineOption(product, size) === null) return;
 
     const key = lineKey(slug, size);
     const prev = getSnapshot();

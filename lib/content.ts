@@ -91,6 +91,10 @@ export type Product = {
   price: number;
   category: "Shirts" | "Aprons" | "Drinkware" | "Bracelets" | "Home & Garden";
   image: string;
+  /** Optional "before" shot. The shop card shows it first and reveals `image`
+      on hover. `image` stays the thing the shopper actually receives, so the
+      cart, category tile and touch screens (no hover) all show that. */
+  plainImage?: string;
   note: string;
   featured?: boolean;
 };
@@ -286,6 +290,7 @@ export const products: Product[] = [
     price: 20,
     category: "Home & Garden",
     image: "/products/heart-fence-birdhouse-painted.jpg",
+    plainImage: "/products/heart-fence-birdhouse.jpg",
     /* The paint line is a statement, not an option: Miriam picks the colour,
        the shopper does not (Lauren, 1 Dec 2026). */
     note: "Heart-shaped door, picket fence, rope hanger. Comes with a small bag of bird feed. Each one is painted in a color we choose.",

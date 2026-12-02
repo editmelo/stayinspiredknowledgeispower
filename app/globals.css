@@ -354,6 +354,24 @@
 .card:hover .shot img {
   transform: scale(1.045);
 }
+/* Before/after swap (ProductCard's plainImage). Touch screens cannot hover,
+   so there the "after" — the real product — simply stays on top. */
+.shot img.shot-reveal {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 0.7s var(--ease-out-quint),
+    opacity 0.45s var(--ease-out-quint);
+}
+@media (hover: hover) {
+  .shot img.shot-reveal {
+    opacity: 0;
+  }
+  .card:hover .shot img.shot-reveal,
+  .card:focus-within .shot img.shot-reveal {
+    opacity: 1;
+  }
+}
 
 /* Numeric facts, set in the display face so figures feel authored. */
 .stat-n {

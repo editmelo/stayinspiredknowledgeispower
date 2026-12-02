@@ -4,16 +4,40 @@ import AddToCartButton from "./AddToCartButton";
 import { type Product } from "@/lib/content";
 
 function Shot({ product, priority }: { product: Product; priority: boolean }) {
+  const sizes = "(min-width: 1024px) 24vw, (min-width: 640px) 45vw, 90vw";
   return (
     <div className="shot aspect-4/5">
-      <Image
-        src={product.image}
-        alt={product.name}
-        width={900}
-        height={1125}
-        sizes="(min-width: 1024px) 24vw, (min-width: 640px) 45vw, 90vw"
-        priority={priority}
-      />
+      {product.plainImage ? (
+        <>
+          <Image
+            src={product.plainImage}
+            alt={`${product.name}, unpainted`}
+            width={900}
+            height={1125}
+            sizes={sizes}
+            priority={priority}
+          />
+          {/* Laid over the plain shot; hidden until hover on devices that can
+              hover, always shown on touch screens. See .shot-reveal. */}
+          <Image
+            src={product.image}
+            alt={`${product.name}, painted`}
+            width={900}
+            height={1125}
+            sizes={sizes}
+            className="shot-reveal"
+          />
+        </>
+      ) : (
+        <Image
+          src={product.image}
+          alt={product.name}
+          width={900}
+          height={1125}
+          sizes={sizes}
+          priority={priority}
+        />
+      )}
       <span className="absolute top-3 left-3 bg-ink/85 px-2.5 py-1 text-[0.65rem] font-semibold tracking-[0.16em] text-bone uppercase backdrop-blur-sm">
         {product.category}
       </span>

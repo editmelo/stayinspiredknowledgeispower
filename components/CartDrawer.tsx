@@ -231,7 +231,7 @@ export default function CartDrawer() {
               <p className="display text-xl tracking-tight">${subtotal}</p>
             </div>
             <p className="mt-1.5 text-xs font-semibold">
-              {delivery}: no delivery charge at checkout.
+              {delivery}. No delivery charge at checkout.
             </p>
 
             {state === "error" && (

@@ -95,10 +95,10 @@ export type Product = {
   featured?: boolean;
 };
 
-/* Delivery is free locally — Miriam's choice, confirmed by Lauren on 1 Dec
-   2026. Square adds no shipping line at checkout, so this must stay true of
+/* Delivery is free within Indianapolis — Miriam's choice, confirmed by Lauren
+   on 1–2 Dec 2026. Square adds no shipping line at checkout, so this must stay true of
    the Square setup as well as the copy. */
-export const delivery = "Free local delivery";
+export const delivery = "Free delivery in Indianapolis";
 
 /* This year's collection. Deliberately not stamped with a year number — a
    hardcoded 2026 would quietly go stale every January. */
@@ -285,7 +285,7 @@ export const products: Product[] = [
     name: "Heart & Fence Wood Birdhouse",
     price: 20,
     category: "Home & Garden",
-    image: "/products/heart-fence-birdhouse.jpg",
+    image: "/products/heart-fence-birdhouse-painted.jpg",
     /* The paint line is a statement, not an option: Miriam picks the colour,
        the shopper does not (Lauren, 1 Dec 2026). */
     note: "Heart-shaped door, picket fence, rope hanger. Comes with a small bag of bird feed. Each one is painted in a color we choose.",
@@ -299,7 +299,7 @@ export const categories = (
     { name: "Aprons", image: "/products/mental-health-apron.jpg" },
     { name: "Drinkware", image: "/products/rock-out-tumbler.jpg" },
     { name: "Bracelets", image: "/products/mental-health-bracelet.jpg" },
-    { name: "Home & Garden", image: "/products/heart-fence-birdhouse.jpg" },
+    { name: "Home & Garden", image: "/products/heart-fence-birdhouse-painted.jpg" },
   ] as const
 ).map((c) => {
   const inCategory = products.filter((p) => p.category === c.name);

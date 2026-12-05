@@ -22,12 +22,13 @@ import {
 
 /** Four products across the range, so it reads at a glance. The birdhouse
     replaced the black piano-keys tee (the white one's inverse) at Miriam's
-    request, 4 Dec 2026 — four keeps the row whole on a four-column grid. */
+    request, 4 Dec 2026 — four keeps the row whole on a four-column grid.
+    She wants it seen first, so it leads. */
 const featured = [
+  "heart-fence-wood-birdhouse",
   "mj-piano-keys-tee-white",
   "mental-health-apron",
   "mental-health-bracelet",
-  "heart-fence-wood-birdhouse",
 ]
   .map((slug) => products.find((p) => p.slug === slug))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));

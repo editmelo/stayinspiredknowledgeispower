@@ -20,12 +20,14 @@ import {
   speaking,
 } from "@/lib/content";
 
-/** One product from each of the four categories, so the range reads at a glance. */
+/** Four products across the range, so it reads at a glance. The birdhouse
+    replaced the black piano-keys tee (the white one's inverse) at Miriam's
+    request, 4 Dec 2026 — four keeps the row whole on a four-column grid. */
 const featured = [
   "mj-piano-keys-tee-white",
-  "mj-piano-keys-tee-black",
   "mental-health-apron",
   "mental-health-bracelet",
+  "heart-fence-wood-birdhouse",
 ]
   .map((slug) => products.find((p) => p.slug === slug))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));

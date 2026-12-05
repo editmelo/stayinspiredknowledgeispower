@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PartnerBand from "@/components/PartnerBand";
 import ProductCard from "@/components/ProductCard";
+import AddToCartButton from "@/components/AddToCartButton";
 import Reveal from "@/components/Reveal";
 import VideoEmbed from "@/components/VideoEmbed";
 import Waveform from "@/components/Waveform";
@@ -11,6 +12,7 @@ import { getSquareConfig } from "@/lib/square";
 import {
   buckets,
   collection,
+  delivery,
   education,
   mission,
   org,
@@ -20,18 +22,20 @@ import {
   speaking,
 } from "@/lib/content";
 
-/** Four products across the range, so it reads at a glance. The birdhouse
-    replaced the black piano-keys tee (the white one's inverse) at Miriam's
-    request, 4 Dec 2026 — four keeps the row whole on a four-column grid.
-    She wants it seen first, so it leads. */
+/** Four products across the range. The birdhouse has its own section above
+    this row (Miriam, 4 Dec 2026), so it is not repeated here. */
 const featured = [
-  "heart-fence-wood-birdhouse",
   "mj-piano-keys-tee-white",
+  "mj-piano-keys-tee-black",
   "mental-health-apron",
   "mental-health-bracelet",
 ]
   .map((slug) => products.find((p) => p.slug === slug))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+/* Miriam wants the birdhouse seen first, so it gets its own band between the
+   hero and the merch row. */
+const birdhouse = products.find((p) => p.slug === "heart-fence-wood-birdhouse");
 
 export default function Home() {
   const squareReady = getSquareConfig() !== null;
@@ -113,6 +117,79 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* -------------------------------------------------- birdhouse --- */}
+      {birdhouse && (
+        <section className="on-coal">
+          <div className="shell band">
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+              {/* Before and after side by side, so it reads on touch screens
+                  too, where the shop card's hover swap cannot. */}
+              <Reveal className="lg:col-span-7">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                  {[
+                    { src: birdhouse.plainImage, label: "Unpainted" },
+                    { src: birdhouse.image, label: "Painted" },
+                  ].map(
+                    (shot) =>
+                      shot.src && (
+                        <figure key={shot.label}>
+                          <div className="shot aspect-4/5">
+                            <Image
+                              src={shot.src}
+                              alt={`${birdhouse.name}, ${shot.label.toLowerCase()}`}
+                              width={900}
+                              height={1125}
+                              sizes="(min-width: 1024px) 28vw, 48vw"
+                            />
+                          </div>
+                          <figcaption className="eyebrow mt-3">
+                            {shot.label}
+                          </figcaption>
+                        </figure>
+                      ),
+                  )}
+                </div>
+              </Reveal>
+
+              <Reveal delay={80} className="lg:col-span-5">
+                <p className="eyebrow">New in the shop · {birdhouse.category}</p>
+                <h2 className="display d3 mt-5">{birdhouse.name}</h2>
+                <p className="display mt-6 text-3xl tracking-tight">
+                  ${birdhouse.price}
+                </p>
+                <p className="lede mt-6 max-w-md">
+                  A wooden birdhouse with a heart-shaped door, a picket fence
+                  and a rope to hang it by.
+                </p>
+                <ul className="mt-7 max-w-md space-y-3 text-sm">
+                  {[
+                    "Each one is painted in a color we choose",
+                    "Comes with a small bag of bird feed",
+                    delivery,
+                  ].map((line) => (
+                    <li key={line} className="flex gap-3">
+                      <span className="text-rose" aria-hidden="true">
+                        ♥
+                      </span>
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-9 max-w-sm">
+                  {squareReady ? (
+                    <AddToCartButton product={birdhouse} />
+                  ) : (
+                    <Link href="/shop" className="btn btn-rose">
+                      Shop the birdhouse
+                    </Link>
+                  )}
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ------------------------------------------------------- shop --- */}
       <section className="on-bone">
